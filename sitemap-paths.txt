@@ -5,7 +5,7 @@
 /faqs.html
 /enquire.html
 /courses/
-/courses/pathway-to-aesthetics.html
+/courses/pathway-to-aesthetics
 /courses/microneedling.html
 /courses/anatomy-physiology.html
 /courses/prp.html
