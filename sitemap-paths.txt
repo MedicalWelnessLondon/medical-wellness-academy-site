@@ -28,3 +28,4 @@
 /legal/terms.html
 /legal/cancellation.html
 /courses/bls-aed.html
+/courses/wellness-injection-breakdown
