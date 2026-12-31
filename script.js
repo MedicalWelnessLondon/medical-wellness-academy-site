@@ -8,16 +8,26 @@ if(menuButton&&nav){
 const filters=[...document.querySelectorAll('.filter')];
 const cards=[...document.querySelectorAll('.course-card')];
 const search=document.querySelector('#course-search');
+const searchStatus=document.querySelector('#course-search-status');
+function searchWords(text){
+ return text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+}
 let currentFilter='all';
 function applyCourseFilter(){
- const term=(search?.value||'').trim().toLowerCase();
+ const terms=searchWords(search?.value||'');
+ let hasMatches=false;
  cards.forEach(card=>{
-   const cat=card.dataset.category||'';
-   const title=card.dataset.title||'';
-   const filterOK=currentFilter==='all'||cat===currentFilter;
-   const searchOK=!term||title.includes(term)||card.textContent.toLowerCase().includes(term);
-   card.classList.toggle('hidden',!(filterOK&&searchOK));
+   const category=card.dataset.category||'';
+   const searchable=searchWords((card.dataset.title||'')+' '+card.textContent).join(' ');
+   const matchesCategory=currentFilter==='all'||category===currentFilter;
+   const matchesSearch=terms.every(term=>searchable.includes(term));
+   const visible=matchesCategory&&matchesSearch;
+   card.classList.toggle('hidden',!visible);
+   hasMatches=hasMatches||visible;
  });
+ if(searchStatus){
+   searchStatus.textContent=hasMatches?'':'No courses match. Try a different search or select All.';
+ }
 }
 filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');currentFilter=btn.dataset.filter;applyCourseFilter();}));
 if(search) search.addEventListener('input',applyCourseFilter);
